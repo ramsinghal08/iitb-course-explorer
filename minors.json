@@ -1,0 +1,863 @@
+[
+  {
+    "department": {
+      "name": "Aerospace Engineering",
+      "slug": "aerospace-engineering"
+    },
+    "label": "Aerospace",
+    "status": "official",
+    "sources": [
+      "https://www.aero.iitb.ac.in/home/minor"
+    ],
+    "updated": "Semester lists Spring 2024-25 to Autumn 2026-27",
+    "rules": "The department publishes the minor courses running each semester; this is the union of the Spring 2024-25, Spring 2025-26 and Autumn 2026-27 lists. No credit rules are stated.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "AE153: Introduction to Aerospace Engg.",
+      "AE223: Thermodynamics and Propulsion",
+      "AE227: Solid Mechanics",
+      "AE238: Aerospace Structural Mechanics",
+      "AE244: Low Speed Aerodynamics",
+      "AE305: Flight Mechanics II",
+      "AE308: Control Theory",
+      "AE332: Aircraft Design",
+      "AE339: High Speed Aerodynamics",
+      "AE341: Flight Mechanics of Aircrafts and Spacecrafts",
+      "AE344: Aero Propulsion"
+    ]
+  },
+  {
+    "department": {
+      "name": "Biosciences & Bioengineering",
+      "slug": "biosciences-bioengineering"
+    },
+    "label": "Biosciences & Bioengineering",
+    "status": "official",
+    "sources": [
+      "https://www.bio.iitb.ac.in/minor-courses/"
+    ],
+    "updated": "2026-27",
+    "rules": "The department lists only the minor courses running in 2026-27, not a full basket.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "BB600: Introduction to Biomedical Engineering",
+      "BB603: Physiology for Engineers",
+      "BB627",
+      "BB633: Movement Neuroscience",
+      "BB677: Introduction to Biomechanics",
+      "BB681: Biological Physics at Microscopic Scales",
+      "BB683",
+      "BB400: Molecular Biophysics",
+      "BB427: Introduction to Neural Engineering",
+      "BB503: Genetic Engineering",
+      "BB610: Biomedical Microsystems",
+      "BB612: Cell Mechanics and Mechanobiology",
+      "BB616: Cellular and Tissue Engineering",
+      "BB618: Medical Instrumentation",
+      "BB625: Motor Control in Health and Disease",
+      "BB638: Topics in Evolution",
+      "BB655: Introduction to Biomedical Optics",
+      "BB670: Introduction to Biomedical Ultrasound"
+    ]
+  },
+  {
+    "department": {
+      "name": "Chemistry",
+      "slug": "chemistry"
+    },
+    "label": "Chemistry",
+    "status": "official",
+    "sources": [
+      "https://www.chem.iitb.ac.in/minors-in-chemistry"
+    ],
+    "updated": "Undated",
+    "rules": "5 courses, 30 credits: three 200-level and two 400 to 600-level courses from this list, or any other chemistry departmental elective up to 600 level.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "CH220",
+      "CH223",
+      "CH224",
+      "CH225: Data Analysis for Chemists",
+      "CH227: Introduction to Transition Metal Chemistry",
+      "CH229",
+      "CH401: Organic Reactions",
+      "CH403: Electrochemistry of Solutions and Interfaces",
+      "CH404: Physical Organic Chemistry",
+      "CH405: Advanced Transition Metal Chemistry",
+      "CH406: Thermal and Photochemical Reactions",
+      "CH408: Molecular Energetics and Dynamics",
+      "CH425: Chemical Bond and Molecular Geometry",
+      "CH442: Molecular Spectroscopy",
+      "CH521: Interpretative Molecular Spectroscopy",
+      "CH547: Organometallic Chemistry",
+      "CH438: Chemistry of Main Group Elements"
+    ]
+  },
+  {
+    "department": {
+      "name": "Centre for Machine Intelligence and Data Science",
+      "slug": "centre-for-machine-intelligence-and-data-science"
+    },
+    "label": "CMInDS (AI & Data Science)",
+    "status": "official",
+    "sources": [
+      "https://docs.google.com/document/d/1_QQmM0q1Ef48Gxb8HSy1OmGgLKTUcIujVrC8Ejroya8",
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfujF6aGcAjnOWvdVO1VvV8IErBQ5bkIxAc0o33qYThWAVbrrYHuVMeBjtbYdHRWqhEB00tz-It2cI/pubhtml?gid=919865869"
+    ],
+    "updated": "Undated (C-MInDS approved course sheet)",
+    "rules": "5 courses, 30 credits: DS 203 and DS 303 are compulsory, plus 3 electives. CS 337, CS 419, EE 769, CS 725, GNR 652 or IE 506 can replace DS 303. Electives may come from the updated approved list or the older list in the C-MInDS document; both are included here.",
+    "compulsory": [
+      "DS203",
+      "DS303"
+    ],
+    "patterns": [],
+    "basket": [
+      "DS203: Programming for Data Science",
+      "DS303: Introduction to Machine Learning",
+      "CS337: Artificial Intelligence and Machine Learning",
+      "CS419: Introducing to Machine Learning",
+      "EE769: Introduction to Machine Learning",
+      "CS725: Foundations of Machine Learning",
+      "GNR652: Introduction to Machine Learning (GNR 652)",
+      "IE506: Machine Learning: Principles and Techniques",
+      "DS601: Learning and Inference in High Dimensions",
+      "DS602: Mathematics of Deep Learning",
+      "DS603: Robust Machine Learning",
+      "DS604: Mathematics for Machine Learning: Optimization and Linear Algebra",
+      "DS605: Large-scale Distributed Optimization and Learning",
+      "DS606: Advances in Safety-critical Machine Learning",
+      "DS607: Optimization for Data Science",
+      "DS608: Advanced Topics in Optimization and Machine Learning",
+      "CS405: Game Theory and Algorithmic Mechanism Design",
+      "CS601: Algorithms and Complexity",
+      "CS747: Foundations of Intelligent  and Learning Agents",
+      "CS748: Advances in Intelligent and Learning Agents",
+      "CS768: Learning with Graphs",
+      "CS769: Optimization in Machine Learning",
+      "CS781: Formal Methods in Machine Learning",
+      "EE782: Advanced Topics in Machine Learning",
+      "EE6106: Online Learning and Optimisation",
+      "GNR638: Machine Learning for Remote Sensing - II",
+      "IE613: Online Learning",
+      "IE620: Reinforcement Learning Algorithms",
+      "IE643: Deep Learning - Theory and Practice",
+      "IE663: Advanced Topics in Deep Learning",
+      "IE683: Topics in Learning Algorithms",
+      "IE708: Markov Decision Processes",
+      "SC652: Statistical Learning and Sequential Prediction",
+      "CL688: Artificial Intelligence in Process Engineering",
+      "CL712: Process Data Analysis and Design of Experiments",
+      "CS626: Speech and Natural Language Processing and the Web",
+      "CS663: Fundamentals of Digital Image Processing",
+      "CS728: Organization of Web Information",
+      "CS736: Medical Image Computing",
+      "CS753: Automatic Speech Recognition",
+      "CS754: Advanced Image Processing",
+      "CS763: Computer Vision",
+      "CS772: Deep Learning for Natural Language Processing",
+      "CS775: Advanced Computer Graphics",
+      "DH302: Introduction to Public Health Informatics",
+      "DH602: Machine Learning and Statistical Methods in Healthcare",
+      "EE610: Image Processing",
+      "EE678: Wavelets",
+      "EE679: Speech Processing",
+      "EE779: Advanced Topics in Signal Processing",
+      "GNR602: Advanced Methods in Satellite Image Processing",
+      "GNR650: Advanced topics in deep learning for image analysis",
+      "ME604: Robotics",
+      "ME781: Statistical Machine Learning and Data Mining",
+      "PS632: Contemporary Issues in Data Policy and Management",
+      "PS643: Introduction to AI, Data, and Policy",
+      "SI515: Statistical Techniques in Data Mining",
+      "SI528: Biostatistics",
+      "SI536: Analysis of Multi-Type and Big Data",
+      "SOM723: Quantitative and Algorithmic Trading",
+      "CS6001: Game Theory and Algorithmic Mechanism Design",
+      "EE636: Matrix Computations",
+      "EE710: Large Sparse Matrix Computations",
+      "EE734: Advanced Probability and Random Processes for Engineers",
+      "EE761: Advanced Concentration Inequalities",
+      "IE601: Optimization Techniques",
+      "IE605: Engineering Statistics",
+      "IE622: Probability and Stochastic Processes II",
+      "ME794: Statistical Design of Experiments",
+      "SC646: Distributed Optimization and Machine Learning",
+      "SC653: Optimisation for Large Scale Machine Learning",
+      "SC654: Social learning and herding",
+      "SI402: Statistical Inference",
+      "SI422: Regression Analysis",
+      "SI424: Statistical Inference I",
+      "SI509: Time Series Analysis",
+      "SI514: Statistical Modeling",
+      "SC631: Games and Information",
+      "CS6106: Statistical Learning Theory",
+      "CS767: Theoretical Machine Learning",
+      "CS6007: Multi-Agent Machine Learning (MAML)",
+      "PS661: Data Science for Policy Studies",
+      "CS726: Advanced Machine Learning",
+      "CS791: Probabilistic Foundations of AI",
+      "CS631: Implementation Techniques for Relational Database Systems",
+      "CS632: Advanced Database Management Systems",
+      "CS635: Information Retrieval & Mining for Hypertext & the Web",
+      "EE635: Applied Linear Algebra",
+      "IE614: Linear Systems",
+      "SC625: Systems Theory",
+      "CL603: Optimization",
+      "CS709: Convex Optimization",
+      "EE659: A First Course in Optimization",
+      "EE736: Introduction to Stochastic Optimization",
+      "IE501: Optimization Models",
+      "IE609: Mathematical Optimisation Techniques",
+      "IE716: Integer Programming:  Theory and Computations",
+      "IE804: Convex Analysis",
+      "SC607: Optimization",
+      "SI416: Optimization",
+      "BB621: Biostatistics",
+      "CL672: Applied Multivariate Statistics in Chemical Engineering",
+      "EE325: Probability and Random Processes",
+      "EE601: Statistical Signal Analysis",
+      "IE621: Probability and Stochastic Processes I",
+      "SC629: Introduction to Probability and Random Processes",
+      "CS794: Systems for Machine Learning",
+      "CS6103: Human-Centered AI: From Learning Models to Responsible Systems",
+      "IE502: Probabilistic Models",
+      "SC639: Mathematical Structures for Control",
+      "IE692: MSc-PhD Project II",
+      "CS740: Mathematics for Visual Computing",
+      "SI423: Linear Algebra and its Applications",
+      "SI427: Probability I",
+      "SI505: Multivariate Analysis",
+      "IE611: Introduction to Stochastic Models",
+      "SC640: Applied Predictive Analytics",
+      "IE616: Decision Analysis and Game Theory",
+      "IE615: Data Analytics in Operations Research",
+      "IE618: Advanced Stochastic Processes for Operations Research",
+      "EE737: Introduction to Stochastic Control",
+      "SC612: Introduction to Linear Filtering and Beyond",
+      "CS6002: Selected Areas of Mechanism Design",
+      "SI404: Applied Stochastic Processes",
+      "IE712: Selected Application of Stochastic Models",
+      "IE702: Neural Nets, Fuzzy Systems and Applications",
+      "CS729: Topics in Machine Learning",
+      "EE763: Science of Information, Statistics, and Learning",
+      "SC403: System Modelling and Simulation",
+      "IE704: Selected Topics in A.I. in Operations Research",
+      "SC643: Stochastic and Networked Control",
+      "CS689: Machine Learning: Theory and Methods",
+      "CS717",
+      "PS626: AI, Data and Policy",
+      "CS449: Topics in Artificial Intelligence Programming",
+      "CS460",
+      "ME402",
+      "ET605: Adaptive Tutoring Systems",
+      "SI526: Experimental Designs",
+      "SC634: Introduction to Wheeled Mobile Robotics",
+      "ET610: Learning Analytics and Educational Data Mining",
+      "AE669: Machine Learning Based Uncertainty Quantification for Composites",
+      "SC635: Advanced Topics in Mobile Robotics",
+      "CL625: Process Modelling and Identification",
+      "EE622: Optimal Control Systems",
+      "CL686: Advanced Process Control",
+      "EE746: Neuromorphic Engineering",
+      "CS749: Digital Geometry Processing",
+      "CS730",
+      "CS317: Database and Information Systems",
+      "ME793: Multiscale Materials Informatics, Discovery and Design"
+    ]
+  },
+  {
+    "department": {
+      "name": "CSE",
+      "slug": ""
+    },
+    "label": "CSE",
+    "status": "student",
+    "sources": [
+      "https://www.cse.iitb.ac.in/infoczar/doku.php?id=public:dugc:departmental-ug-rules",
+      "https://paramrathour.github.io/blog/cse-minor"
+    ],
+    "updated": "Student list updated 22 Feb 2026",
+    "rules": "30 credits: at least 4 CSE \"M\" courses; the 5th can be another M course or a CSE elective. The course list is from a student blog because the department does not publish one.",
+    "compulsory": [],
+    "patterns": [
+      {
+        "prefix": "CS",
+        "minLevel": 400,
+        "quote": "The fifth course can be another CSE M course or any CSE elective course, which is CS4xx or above."
+      }
+    ],
+    "basket": [
+      "CS207: Discrete Structures",
+      "CS213: Data Structures and Algorithms",
+      "CS218: Design and Analysis of Algorithms",
+      "CS228: Logic for Computer Science",
+      "CS310: Automata Theory",
+      "CS408",
+      "CS224: Computer Networks",
+      "CS317: Database and Information Systems",
+      "CS347: Operating Systems",
+      "CS409: Introduction to Cryptography",
+      "CS416",
+      "CS419: Introducing to Machine Learning",
+      "DS303: Introduction to Machine Learning"
+    ]
+  },
+  {
+    "department": {
+      "name": "Centre for Digital Health",
+      "slug": "centre-for-digital-health"
+    },
+    "label": "Digital Health (KCDH)",
+    "status": "official",
+    "sources": [
+      "https://www.kcdh.iitb.ac.in/",
+      "https://www.kcdh.iitb.ac.in/site/academic-pdf/63fe3e32-8c7b-11f0-9525-f8b156be9900.pdf"
+    ],
+    "updated": "Curriculum PDF, undated",
+    "rules": "Minor in Healthcare Informatics: 30 credits. DH 302 is mandatory, the rest come from the group baskets (several courses are 3-credit half semester).",
+    "compulsory": [
+      "DH302"
+    ],
+    "patterns": [],
+    "basket": [
+      "DH302: Introduction to Public Health Informatics",
+      "BB603: Physiology for Engineers",
+      "BB607: Proteomics- Principles and Techniques",
+      "BB619: Mathematics for Biologists",
+      "BB624: Microfluidics: physics and applications",
+      "BB626: Modeling Biological Systems and Processes",
+      "BB627",
+      "BB633: Movement Neuroscience",
+      "BB640",
+      "BB645",
+      "BB656",
+      "BB663: Medical Imaging Physics",
+      "CL662: Introduction to Computational Biology",
+      "DH301: Basic Epidemiology",
+      "DH803: Wearable Health Technologies",
+      "DH804: Magnetic Resonance Imaging: From Physics to Physiology",
+      "DH805",
+      "ME724: Essentials of Turbulence",
+      "ME780",
+      "TD617",
+      "CS419: Introducing to Machine Learning",
+      "CS631: Implementation Techniques for Relational Database Systems",
+      "CS663: Fundamentals of Digital Image Processing",
+      "CS725: Foundations of Machine Learning",
+      "CS726: Advanced Machine Learning",
+      "CS736: Medical Image Computing",
+      "CS754: Advanced Image Processing",
+      "CS769: Optimization in Machine Learning",
+      "DH306",
+      "DH308: Clinical Data Management",
+      "DH602: Machine Learning and Statistical Methods in Healthcare",
+      "DH607: Introduction to Computational Multi-omics",
+      "DH801: Biostatistics in Healthcare",
+      "DS303: Introduction to Machine Learning",
+      "EE610: Image Processing",
+      "EE769: Introduction to Machine Learning",
+      "GNR652: Introduction to Machine Learning (GNR 652)",
+      "IE501: Optimization Models",
+      "IE615: Data Analytics in Operations Research",
+      "IE643: Deep Learning - Theory and Practice",
+      "ME781: Statistical Machine Learning and Data Mining",
+      "SI541: Statistical Epidemiology",
+      "SI422: Regression Analysis",
+      "DH304: Economics of Health Care",
+      "DH802",
+      "DH899: Communication Skills",
+      "HS633",
+      "HS638",
+      "HS426",
+      "IE709",
+      "PS619: Health Policy: An Introduction",
+      "SOM633: Quality Management",
+      "DH307: R & D Project",
+      "DH604: R & D Project-I",
+      "DH605: R&D Project-II"
+    ]
+  },
+  {
+    "department": {
+      "name": "Economics",
+      "slug": "economics"
+    },
+    "label": "Economics",
+    "status": "official",
+    "sources": [
+      "https://www.economics.iitb.ac.in/bs_econ_course_structure.html"
+    ],
+    "updated": "Undated",
+    "rules": "List of minor courses from the Economics department. No credit rules stated beyond the institute's 30 credits.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "EC310",
+      "EC416: Energy Economics",
+      "EC417",
+      "EC426",
+      "EC439",
+      "EC440",
+      "EC452",
+      "EC457: Managerial Economics",
+      "EC487",
+      "EC4106",
+      "EC606: Environmental Planning Development",
+      "EC610",
+      "EC611",
+      "EC700: Applied Economics",
+      "DH304: Economics of Health Care"
+    ]
+  },
+  {
+    "department": {
+      "name": "Electrical Engineering",
+      "slug": "electrical-engineering"
+    },
+    "label": "Electrical",
+    "status": "official",
+    "sources": [
+      "http://web.archive.org/web/20260417122530/https://www.ee.iitb.ac.in/web/admissions/minor-programs/"
+    ],
+    "updated": "Archived 17 Apr 2026 (the page has been removed from the new EE site)",
+    "rules": "Any 5 courses (30 credits) from this basket.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "EE114: Power Engineering - I",
+      "EE229: Signal Processing � I",
+      "EE238: Power Engineering - II",
+      "EE204: Analog Circuits",
+      "EE207: Electronic Devices & Circuits",
+      "EE224: Digital Systems",
+      "EE302: Control Systems",
+      "EE309: Microprocessors",
+      "EE325: Probability and Random Processes",
+      "EE341: Communication Systems - I"
+    ]
+  },
+  {
+    "department": {
+      "name": "Energy Science and Engineering",
+      "slug": "energy-science-and-engineering"
+    },
+    "label": "Energy",
+    "status": "official",
+    "sources": [
+      "https://www.ese.iitb.ac.in/academics/minor-energy-engineering-2023"
+    ],
+    "updated": "From 2023",
+    "rules": "EN 410 Energy Management and EN 323 Renewable Energy Generation and Storage are compulsory, plus three 600-level or higher electives from the Department of Energy Science and Engineering.",
+    "compulsory": [
+      "EN410",
+      "EN323"
+    ],
+    "patterns": [
+      {
+        "prefix": "EN",
+        "minLevel": 600,
+        "quote": "Three other 600-level elective offered by Department of Energy Science and Engineering"
+      }
+    ],
+    "basket": [
+      "EN410: Energy Management",
+      "EN323: Renewable Energy Generation and Storage"
+    ]
+  },
+  {
+    "department": {
+      "name": "Centre for Entrepreneurship",
+      "slug": "centre-for-entrepreneurship"
+    },
+    "label": "Entrepreneurship",
+    "status": "official",
+    "sources": [
+      "https://www.dsse.iitb.ac.in/courses#minor-program"
+    ],
+    "updated": "Undated",
+    "rules": "30 credits: at least 24 from ENT courses, up to 6 from the listed courses of other departments.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "ENT601: Intellectual Property for Entrepreneurs",
+      "ENT602: Technology Venture Creation",
+      "ENT603: Introduction to Entrepreneurship",
+      "ENT605: Business Fundamentals for Technopreneurs",
+      "ENT607: Managing Technological Innovation",
+      "ENT608: Developing a Proof of Concept- Advanced Type: Lab",
+      "ENT609: Marketing & Finance for Entrepreneurs",
+      "ENT611: Introduction to Business Models",
+      "ENT612: Field Immersion for Researchers and Entrepreneurs",
+      "ENT613: Social Enterprises & Inclusive Business",
+      "ENT614: Business to Business (B2B) Sales and Marketing",
+      "ENT615: Strategy and Leadership for Entrepreneurs",
+      "ENT616: Readings on Innovation, Entrepreneurship & Development",
+      "ENT617: Tech-Opportunities Identification",
+      "ENT618: Entrepreneurial Financing and Venture Capital",
+      "ENT620: AI for Business and Entrepreneurs",
+      "ENT622: Entrepreneuring by Leveraging University Ecosystems",
+      "ENT623: Fintech Entrepreneurship",
+      "HS454",
+      "HS448: Professional Ethics",
+      "ME676",
+      "HS490",
+      "HS207: Social Psychology",
+      "IE501: Optimization Models",
+      "MG614",
+      "MG402: Human Resource Management",
+      "MG406: Operations Management",
+      "MG401: Marketing Management",
+      "MM417: Entrepreneurship in Materials Engineering"
+    ]
+  },
+  {
+    "department": {
+      "name": "Industrial Engineering and Operations Research",
+      "slug": "industrial-engineering-and-operations-research"
+    },
+    "label": "IEOR",
+    "status": "official",
+    "sources": [
+      "https://www.ieor.iitb.ac.in/index.php/acad/minor"
+    ],
+    "updated": "Structure since 2020",
+    "rules": "5 IE courses (30 credits). At least 2 from IE 501, IE 503, (IE 621 or IE 502 or IE 611), (IE 630 or IE 603); the rest can be any IE course except IE 605, IE 614, IE 684, IE 507, IE 509. IE 688 R&D needs prior approval.",
+    "compulsory": [],
+    "patterns": [
+      {
+        "prefix": "IE",
+        "exclude": [
+          "IE605",
+          "IE614",
+          "IE684",
+          "IE507",
+          "IE509"
+        ],
+        "quote": "Courses not considered for Minor are: IE605, IE614, IE684, IE507, IE509."
+      }
+    ],
+    "basket": [
+      "IE501: Optimization Models",
+      "IE503: Operations Analysis",
+      "IE621: Probability and Stochastic Processes I",
+      "IE502: Probabilistic Models",
+      "IE611: Introduction to Stochastic Models",
+      "IE630: Simulation Modeling and Analysis",
+      "IE603: Discrete Event System Simulation"
+    ]
+  },
+  {
+    "department": {
+      "name": "Industrial Design",
+      "slug": "industrial-design"
+    },
+    "label": "Industrial Design (IDC)",
+    "status": "official",
+    "sources": [
+      "https://www.idc.iitb.ac.in/courses/minor-courses/"
+    ],
+    "updated": "Page updated 22 May 2026",
+    "rules": "At least 5 IDC minor courses of 6 credits each; none is compulsory.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "DE401",
+      "DE402",
+      "DE403: Studio Project I",
+      "DE404",
+      "DE405: Studio Project II",
+      "DE406",
+      "DE407",
+      "DE408",
+      "DE409",
+      "DE410: Perspectives on World Cinema",
+      "DE411",
+      "DE413"
+    ]
+  },
+  {
+    "department": {
+      "name": "Management (SJMSOM)",
+      "slug": ""
+    },
+    "label": "Management (SJMSOM)",
+    "status": "student",
+    "sources": [
+      "https://ee-damp.github.io/Minor%20Reviews/MG_Minor_review"
+    ],
+    "updated": "Undated student review",
+    "rules": "Student source (SJMSOM has no minor page): any 5 of these 6 courses, all in slot 5. MG 407 needs MG 401 or MG 403.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "MG401: Marketing Management",
+      "MG402: Human Resource Management",
+      "MG403: Accounting and Finance",
+      "MG405: Project Management",
+      "MG406: Operations Management",
+      "MG407: Strategic Management"
+    ]
+  },
+  {
+    "department": {
+      "name": "Mathematics",
+      "slug": "mathematics"
+    },
+    "label": "Mathematics",
+    "status": "official",
+    "sources": [
+      "https://www.math.iitb.ac.in/Academics/minor.php"
+    ],
+    "updated": "Undated",
+    "rules": "30 credits from these 8-credit courses; 20 seats.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "MA403: Real Analysis",
+      "MA406: General Topology",
+      "MA412: Complex Analysis",
+      "MA419: Basic Algebra",
+      "MA522: Fourier Analysis and Applications"
+    ]
+  },
+  {
+    "department": {
+      "name": "Mechanical Engineering",
+      "slug": "mechanical-engineering"
+    },
+    "label": "Mechanical",
+    "status": "official",
+    "sources": [
+      "https://www.me.iitb.ac.in/undergraduate-academics",
+      "https://www.me.iitb.ac.in/sites/default/files/UG-Curriculum-Mechanical-2024Batch-Onwards-Aug-2025.pdf"
+    ],
+    "updated": "Curriculum PDFs Aug 2025",
+    "rules": "Any 5 of these courses. ME 444 is for the 2023 batch onwards and ME 232 for the 2022 batch. The PDF's minor list prints ME 338M for Thermal and Chemical Processing of Materials, but its semester table and ASC use ME 323.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "ME223: Solid Mechanics and Strength of Materials",
+      "ME209: Thermodynamics",
+      "ME219: Fluid Mechanics",
+      "ME444: Analysis and Design of Mechanical Systems",
+      "ME232: Kinematics and Dynamics of Machines",
+      "ME230: Mechanical Processing of Materials",
+      "ME323: Thermal and Chemical processing of materials"
+    ]
+  },
+  {
+    "department": {
+      "name": "Metallurgical Engineering and Materials Science",
+      "slug": "metallurgical-engineering-and-materials-science"
+    },
+    "label": "MEMS (Metallurgy & Materials)",
+    "status": "official",
+    "sources": [
+      "https://www.mems.iitb.ac.in/Curiculum/MINOR.html"
+    ],
+    "updated": "2023 curriculum",
+    "rules": "30 credits: core Structure of Materials (listed as MM 201 on the page, MM 219 in the 2023 curriculum and on ASC), two of the listed property courses, and any two MM courses at 3xx level or above.",
+    "compulsory": [
+      "MM219"
+    ],
+    "patterns": [
+      {
+        "prefix": "MM",
+        "minLevel": 300,
+        "quote": "Any two courses 3xx level onwards"
+      }
+    ],
+    "basket": [
+      "MM219: Structure of Materials",
+      "MM329: Diffusion and Phase Transformations",
+      "MM331: Mechanical Behaviour of Materials",
+      "MM333: Electronic, Magnetic and Optical Properties of Materials",
+      "MM222: Electrochemistry of Materials and its Applications",
+      "MM324: Polymer Science and Engineering",
+      "MM218: Process Kinetics and Transport"
+    ]
+  },
+  {
+    "department": {
+      "name": "Engineering Physics",
+      "slug": "engineering-physics"
+    },
+    "label": "Physics",
+    "status": "official",
+    "sources": [
+      "https://www.phy.iitb.ac.in/sites/default/files/2026-08/handbook_physics_August_2026_final.pdf"
+    ],
+    "updated": "Physics handbook 2026-27 (July 2026)",
+    "rules": "Minor in Engineering Physics: 5 courses, 30 credits. PH 251, PH 252 and PH 253 are mandatory; PH 352 and PH 353 can each be replaced by a Physics department elective. PH 225 and PH 252, or PH 216 and PH 253, cannot both be taken.",
+    "compulsory": [
+      "PH251",
+      "PH252",
+      "PH253"
+    ],
+    "patterns": [],
+    "basket": [
+      "PH251: Classical Mechanics",
+      "PH252: Introduction to Quantum Mechanics",
+      "PH253: Thermal and Statistical Physics",
+      "PH352: Introduction to Condensed Matter Physics",
+      "PH353"
+    ]
+  },
+  {
+    "department": {
+      "name": "Robotics",
+      "slug": "robotics"
+    },
+    "label": "Robotics",
+    "status": "official",
+    "sources": [
+      "https://www.me.iitb.ac.in/news/new-minor-robotics",
+      "https://www.me.iitb.ac.in/sites/default/files/Minor_in_Robotics.pdf"
+    ],
+    "updated": "Approved June 2023, for the 2022 batch onwards",
+    "rules": "30 credits: 5 theory courses, or 4 plus a 6-credit mini project. At least 1 and at most 3 courses from each of the three baskets. Only one of EE 309 / ME 311, of AE 308 / EE 302 / ME 779, and of CS 684 / EE 712 counts.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "AE305: Flight Mechanics II",
+      "AE667: Rotary Wing Aerodynamics",
+      "EE309: Microprocessors",
+      "ME311: Microprocessors and Automatic Control",
+      "ME402",
+      "ME604: Robotics",
+      "ME6102: Design of Mechatronic Systems",
+      "ME6114: Joint Biomechanics",
+      "ME748: Computer Aided Simulation of Machines",
+      "SC634: Introduction to Wheeled Mobile Robotics",
+      "SC635: Advanced Topics in Mobile Robotics",
+      "AE308: Control Theory",
+      "AE410: Navigation and Guidance",
+      "AE666: Adaptive and Learning Control Systems",
+      "AE690: Control System Design Techniques",
+      "AE700: Guidance & Control of Unmanned Autonomous Vehicles",
+      "AE712: Flight Dynamics and Control",
+      "CS747: Foundations of Intelligent  and Learning Agents",
+      "EE302: Control Systems",
+      "EE622: Optimal Control Systems",
+      "ME639: Linear Systems Theory",
+      "ME779: Control Systems",
+      "SC618: Analytical and Geometric Dynamics",
+      "SC624: Differential Geometric Methods in Control",
+      "SC627: Motion Planning & Coordination of Autonomous Vehicles",
+      "SC633: Geometric and Analytic Aspects of Optimal Control",
+      "SC649: Embedded Control & Robotics",
+      "SC651: Estimation on Lie Groups",
+      "CS663: Fundamentals of Digital Image Processing",
+      "CS684: Embedded Systems",
+      "CS763: Computer Vision",
+      "EE610: Image Processing",
+      "EE617: Sensors in Instrumentation",
+      "EE657: Electric Drives",
+      "EE6104: Internet of Things",
+      "EE712: Embedded Systems Design"
+    ]
+  },
+  {
+    "department": {
+      "name": "Statistics (Dept. of Mathematics)",
+      "slug": "statistics-dept-of-mathematics"
+    },
+    "label": "Statistics",
+    "status": "official",
+    "sources": [
+      "https://www.math.iitb.ac.in/Academics/minor.php"
+    ],
+    "updated": "Undated",
+    "rules": "30 credits from these courses; 20 seats.",
+    "compulsory": [],
+    "patterns": [],
+    "basket": [
+      "SI427: Probability I",
+      "SI424: Statistical Inference I",
+      "SI422: Regression Analysis",
+      "SI404: Applied Stochastic Processes",
+      "SI527: Introduction to Derivative Pricing"
+    ]
+  },
+  {
+    "department": {
+      "name": "Systems and Control Engineering",
+      "slug": "systems-and-control-engineering"
+    },
+    "label": "Systems & Control",
+    "status": "official",
+    "sources": [
+      "https://www.sc.iitb.ac.in/minorProgram.html",
+      "https://www.sc.iitb.ac.in/courses.html"
+    ],
+    "updated": "Effective from the 2025 batch",
+    "rules": "30 credits: 2 core courses from the core basket in semesters 3 to 5, then 3 electives from any SC course in semesters 6 to 8.",
+    "compulsory": [],
+    "patterns": [
+      {
+        "prefix": "SC",
+        "quote": "All SC Courses."
+      }
+    ],
+    "basket": [
+      "SC602: Control of Nonlinear Dynamical Systems",
+      "SC607: Optimization",
+      "SC625: Systems Theory",
+      "SC639: Mathematical Structures for Control",
+      "SC645: Intelligent Feedback and Control",
+      "SC655: Random Processes in Learning and Control",
+      "SC401: Linear Systems and Electromagnetic Waves",
+      "SC601: Modelling and Identification of Dynamical Systems",
+      "SC605: Optimization Based Control of Stochastic Systems",
+      "SC612: Introduction to Linear Filtering and Beyond",
+      "SC616: Large Scale Systems",
+      "SC617: Adaptive Control Theory",
+      "SC618: Analytical and Geometric Dynamics",
+      "SC619: Control of Langrangian and Hamiltonian Systems",
+      "SC620: Automation and Feedback Control",
+      "SC621: Advanced Feedback Theory",
+      "SC623: Optimal and Robust Control",
+      "SC624: Differential Geometric Methods in Control",
+      "SC626: Systems and Control Engineering Laboratory",
+      "SC627: Motion Planning & Coordination of Autonomous Vehicles",
+      "SC628: Guidance Strategies for Autonomous Vehicles",
+      "SC629: Introduction to Probability and Random Processes",
+      "SC630: Variable Structure and Sliding Mode Control",
+      "SC631: Games and Information",
+      "SC633: Geometric and Analytic Aspects of Optimal Control",
+      "SC634: Introduction to Wheeled Mobile Robotics",
+      "SC635: Advanced Topics in Mobile Robotics",
+      "SC636: Theory of Output Regulation",
+      "SC637: Sparsity Methods in Systems & Control",
+      "SC638: Quantum Control",
+      "SC640: Applied Predictive Analytics",
+      "SC641: Solid State Systems and Control",
+      "SC642",
+      "SC643: Stochastic and Networked Control",
+      "SC644: Control of the Heat Equation",
+      "SC646: Distributed Optimization and Machine Learning",
+      "SC647: Topological Methods in Control and Data Science",
+      "SC648: Stochastic Processes in Engineering and Natural Systems",
+      "SC649: Embedded Control & Robotics",
+      "SC650: High Energy Physics and Systems",
+      "SC651: Estimation on Lie Groups",
+      "SC652: Statistical Learning and Sequential Prediction",
+      "SC653: Optimisation for Large Scale Machine Learning",
+      "SC654: Social learning and herding",
+      "SC656",
+      "SC657",
+      "SC658: Modeling for Aero-Mechanical Systems (MAMS)",
+      "SC659",
+      "SC660",
+      "SC661",
+      "SC662: Robotics � Capstone Project",
+      "SC664: Active Vibration Control",
+      "SC700: Embeded Control System",
+      "SC701: Physics and Control",
+      "SC702: Linear Systems Theory for PDEs"
+    ]
+  }
+]

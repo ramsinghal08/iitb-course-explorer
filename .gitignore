@@ -1,0 +1,9 @@
+# raw ASC pages: fetched with a personal login and include student roll numbers
+asc_cache/
+
+# stale file from an older version of the script
+asc_output/course_summary.csv
+
+__pycache__/
+*.pyc
+.DS_Store

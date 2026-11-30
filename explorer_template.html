@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITB course explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f6; --panel:#ffffff; --ink:#15202b; --muted:#5b6b7a; --line:#d5dde5; --soft:#f5f8fb;
+  --focus:#1d5fd1; --accent:#0f6e5f; --warn:#a8322b;
+  --g-aa:#0f6e5f; --g-ab:#2f9a7d; --g-bb:#7cc0a0; --g-bc:#c9d98f; --g-cc:#e8c66a;
+  --g-cd:#e59a52; --g-dd:#d36d3e; --g-fr:#a8322b;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10161d; --panel:#18212b; --ink:#e6edf3; --muted:#93a3b3; --line:#2a3644; --soft:#1d2833;
+    --focus:#7fb0ff; --accent:#5cc2a6; --warn:#f08a7f;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a{color:var(--accent)}
+
+header.top{max-width:1440px;margin:0 auto;padding:22px 20px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px}
+h1{font-size:28px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:13.5px;margin:4px 0 0;max-width:70ch}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+nav.tabs button{background:none;border:1px solid transparent;border-bottom:none;padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer;color:var(--muted);font-weight:700}
+nav.tabs button[aria-selected=true]{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--accent);color:var(--panel);font-size:12px;text-align:center}
+
+.view{max-width:1440px;margin:0 auto;padding:0 20px 60px}
+.surface{background:var(--panel);border:1px solid var(--line);border-radius:0 8px 8px 8px}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:70vh}
+aside.filters{border-right:1px solid var(--line);padding:14px 16px 24px;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto}
+aside.filters h2{font-size:13px;margin:16px 0 6px;color:var(--muted);font-weight:700}
+aside.filters h2:first-of-type{margin-top:4px}
+.fhead{display:flex;justify-content:space-between;align-items:center}
+.linkbtn{background:none;border:none;color:var(--accent);cursor:pointer;padding:0;font-size:13px;text-decoration:underline}
+.checks{display:flex;flex-direction:column;gap:2px;max-height:190px;overflow-y:auto;padding-right:4px}
+.checks label{display:flex;gap:7px;align-items:flex-start;font-size:13.5px;cursor:pointer;line-height:1.35;padding:2px 0}
+.checks label span.n{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:2px 10px;cursor:pointer;font-size:13px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;border:none;background:var(--panel);padding:5px 6px;cursor:pointer;font-size:13px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--panel)}
+.range{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;font-size:13.5px}
+.range input{width:74px}
+input[type=number],input[type=search],select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.minisearch{width:100%;margin-bottom:6px;padding:5px 8px;font-size:13px}
+.minfo{margin:8px 0 0;padding:8px 10px;background:var(--soft);border-radius:6px;font-size:12.5px;line-height:1.45}
+.minfo p{margin:4px 0 0;color:var(--muted)}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:4;border-radius:0 8px 0 0}
+.toolbar input[type=search]{flex:1 1 260px;min-width:180px}
+.sortgrp{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.dir{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 9px;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.count{color:var(--muted);font-size:13px;margin-left:auto}
+.activechips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0}
+.activechips .chip{font-size:12.5px}
+
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap;cursor:pointer;user-select:none;background:var(--panel)}
+thead th.nosort{cursor:default}
+th .ord{font-size:10px;margin-left:3px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--soft)}
+.ccode{font-weight:700;white-space:nowrap}
+.cname{display:block;max-width:330px}
+.sub{display:block;color:var(--muted);font-size:12.5px}
+.gp{font-weight:700;font-size:15.5px}
+.star{background:none;border:none;cursor:pointer;font-size:18px;line-height:1;color:var(--muted);padding:2px}
+.star[aria-pressed=true]{color:#d7a200}
+.bar{display:flex;height:12px;border-radius:3px;overflow:hidden;min-width:150px;background:var(--line)}
+.bar span{height:100%}
+.tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:10px;border:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.tag.yes{border-color:var(--accent);color:var(--accent)}
+.tag.warn{border-color:var(--warn);color:var(--warn)}
+.up{color:var(--accent)} .down{color:var(--warn)}
+.more{padding:14px;text-align:center}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,20,30,.35);z-index:20;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--panel);z-index:21;border-left:1px solid var(--line);
+  transform:translateX(100%);transition:transform .2s ease;overflow-y:auto;padding:20px 24px 50px}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.drawer h2{font-size:24px;margin:0;line-height:1.2}
+.drawer h3{font-size:15px;margin:22px 0 8px}
+.dclose{position:sticky;top:0;float:right;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--soft);border-radius:6px;padding:8px 10px}
+.kv b{display:block;font-size:19px}
+.kv small{color:var(--muted);font-size:12px}
+.desc{white-space:pre-line;color:var(--ink);max-width:72ch}
+.desc.clamp{max-height:8.5em;overflow:hidden;mask-image:linear-gradient(#000 60%,transparent)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.term{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.term h4{margin:0 0 4px;font-size:14px}
+.term p{margin:3px 0;font-size:13px;color:var(--muted)}
+.counts{font-size:12px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.plink,.clink{background:none;border:none;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;font-size:inherit}
+.prq{margin:4px 0;padding:8px 10px;background:var(--soft);border-radius:6px}
+
+/* shortlist */
+.panelpad{padding:16px}
+.clash{color:var(--warn);font-weight:700}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside.filters{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+  aside.filters.collapsed .fbody{display:none}
+  .filtoggle{display:inline-block!important}
+  nav.tabs{margin-left:0}
+}
+.filtoggle{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>IITB course explorer</h1>
+    <p class="meta" id="meta"></p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="courses" aria-selected="true">Courses</button>
+    <button role="tab" data-tab="profs" aria-selected="false">Professors</button>
+    <button role="tab" data-tab="short" aria-selected="false">Shortlist<span class="badge" id="shortn">0</span></button>
+  </nav>
+</header>
+
+<!-- COURSES -->
+<section class="view" id="v-courses">
+ <div class="surface layout">
+  <aside class="filters" id="filters">
+    <div class="fhead"><b>Filters</b>
+      <span><button class="linkbtn filtoggle" id="filtog">Show</button> <button class="linkbtn" id="reset">Reset all</button></span></div>
+    <div class="fbody">
+      <div class="checks" style="margin-bottom:4px"><label><input type="checkbox" id="f-noproj" checked> Hide projects, seminars and theses</label></div>
+      <h2>Next semester</h2>
+      <div class="seg" id="f-next"></div>
+      <h2>Grade data</h2>
+      <div class="range">
+        <label for="f-min">Min students graded</label><input type="number" id="f-min" min="0" value="10">
+        <label for="f-avg">Min avg GP</label><input type="number" id="f-avg" min="0" max="10" step="0.1">
+        <label for="f-fail">Max % fail</label><input type="number" id="f-fail" min="0" max="100" step="1">
+        <label for="f-aa">Min % AA</label><input type="number" id="f-aa" min="0" max="100" step="1">
+        <label for="f-terms">Min terms with data</label><input type="number" id="f-terms" min="0" max="4" value="0">
+      </div>
+      <h2>Department</h2>
+      <input type="search" class="minisearch" id="deptsearch" placeholder="Find department" aria-label="Find department">
+      <div class="checks" id="f-dept"></div>
+      <h2>Level</h2>
+      <div class="chips" id="f-level"></div>
+      <h2>Category</h2>
+      <div class="checks" id="f-cat"></div>
+      <h2>Course type</h2>
+      <div class="checks" id="f-type"></div>
+      <h2>Slot</h2>
+      <div class="chips" id="f-slot"></div>
+      <p class="note" id="slotnote" style="margin-top:4px"></p>
+      <h2>Credits</h2>
+      <div class="range">
+        <label for="f-cmin">At least</label><input type="number" id="f-cmin" min="0" step="0.5">
+        <label for="f-cmax">At most</label><input type="number" id="f-cmax" min="0" step="0.5">
+      </div>
+      <h2>Length</h2>
+      <div class="seg" id="f-half"></div>
+      <h2>Prerequisites</h2>
+      <div class="seg" id="f-prereq"></div>
+      <div class="checks" style="margin-top:6px"><label><input type="checkbox" id="f-consent"> Hide courses needing instructor consent</label></div>
+      <h2>Minor basket</h2>
+      <select id="f-minor" style="width:100%"><option value="">Any</option></select>
+      <div id="minorinfo"></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search code, name, instructor or description" aria-label="Search courses">
+      <div class="sortgrp"><label for="s1">Sort</label><select id="s1"></select><button class="dir" id="d1" aria-label="Sort direction"></button></div>
+      <div class="sortgrp"><label for="s2">then</label><select id="s2"></select><button class="dir" id="d2" aria-label="Second sort direction"></button></div>
+      <button class="btn" id="export">Export CSV</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="activechips" id="active"></div>
+    <div class="tablewrap"><table>
+      <thead><tr id="chead"></tr></thead>
+      <tbody id="cbody"></tbody>
+    </table></div>
+    <div class="more" id="cmore"></div>
+    <div class="panelpad" style="padding-top:0"><div class="legend" id="legend"></div>
+      <p class="note">Avg GP counts AP and AA as 10, AB 9, BB 8, BC 7, CC 6, CD 5, DD 4, FR and FF 0. Pass or fail, audit, II, W and DX grades are left out. Spread is how much the term averages differ from each other, smaller means more predictable. Trend is the latest term average minus the earliest. Click a column to sort by it, shift click to set it as the second sort.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROFESSORS -->
+<section class="view" id="v-profs" hidden>
+ <div class="surface">
+  <div class="toolbar">
+    <input type="search" id="pq" placeholder="Search instructor or course code" aria-label="Search instructors">
+    <label class="sortgrp">Min students <input type="number" id="pmin" min="0" value="30" style="width:76px"></label>
+    <label class="sortgrp"><input type="checkbox" id="ptheory" checked> Coursework only</label>
+    <label class="sortgrp"><select id="pdept"><option value="">Any department</option></select></label>
+    <div class="sortgrp"><label for="ps">Sort</label><select id="ps"></select><button class="dir" id="pd"></button></div>
+    <span class="count" id="pcount"></span>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr id="phead"></tr></thead>
+    <tbody id="pbody"></tbody>
+  </table></div>
+  <div class="more" id="pmore"></div>
+  <p class="note panelpad" style="margin:0">Instructor stats pool every section they were listed on. Sections with several instructors count towards each of them, so co-taught courses blur individual styles a little.</p>
+ </div>
+</section>
+
+<!-- SHORTLIST -->
+<section class="view" id="v-short" hidden>
+ <div class="surface panelpad" id="shortbody"></div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Details"></aside>
+
+<script>
+const DATA = /*__DATA__*/null;
+const BANDS=[["AA","--g-aa",["AA","AP"]],["AB","--g-ab",["AB"]],["BB","--g-bb",["BB"]],["BC","--g-bc",["BC"]],["CC","--g-cc",["CC"]],["CD","--g-cd",["CD"]],["DD","--g-dd",["DD"]],["FR","--g-fr",["FR","FF"]]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(v,d)=>v===null||v===undefined||v===""?"":(d!==undefined?Number(v).toFixed(d):v);
+const isNil=v=>v===null||v===undefined||v==="";
+const PAGE=150;
+
+/* ---------- storage (shortlist) ---------- */
+let SHORT=[];
+try{SHORT=JSON.parse(localStorage.getItem("iitb-shortlist")||"[]")}catch(e){SHORT=[]}
+function saveShort(){try{localStorage.setItem("iitb-shortlist",JSON.stringify(SHORT))}catch(e){} $("shortn").textContent=SHORT.length}
+function toggleShort(code){const i=SHORT.indexOf(code); i>=0?SHORT.splice(i,1):SHORT.push(code); saveShort();}
+
+/* ---------- data prep ---------- */
+const C=DATA?DATA.courses:[], P=DATA?DATA.profs:[];
+const BYCODE=Object.fromEntries(C.map(c=>[c.code.replace(/\s+/g,""),c]));
+const PROF=Object.fromEntries(P.map(p=>[p.name,p]));
+/* a course listed for next semester uses its new slot; anything else falls
+   back to the slot from the last time it ran */
+const SEASON=DATA?DATA.target.split(" ")[0]:"";
+C.forEach(c=>{
+  c._slotsLast=c.next!=="Yes"||!c.nextSlots.length;
+  c._slots=c._slotsLast?(c.nextSlots.length?c.nextSlots:c.lastSlots):c.nextSlots;
+  const instr=new Set(); c.terms.forEach(t=>t.instructors&&t.instructors.split(", ").forEach(n=>instr.add(n))); c.nextInstr&&c.nextInstr.split(", ").forEach(n=>instr.add(n));
+  c._instr=[...instr];
+  c._hay=[c.code,c.code.replace(/\s/g,""),c.name,c.dept,c.category,c._instr.join(" "),c.desc].join(" ").toLowerCase();
+  c._hasPre=c.prereq.length>0;
+  c._proj=/project|seminar|thesis|dissertation|\bstage\b|\bbtp\b|\bddp\b|\bmtp\b|r\s?&\s?d|supervised (learning|research)|internship|\breading\b/i.test(c.name)||/project|seminar/i.test(c.ctype||"");
+});
+
+/* ---------- course filters ---------- */
+const SORTS=[
+ ["avg","Avg GP",-1,true],["median","Median GP",-1,true],["pctAA","% AA",-1,true],["pctAB","% AB or better",-1,true],
+ ["pctFail","% fail",1,true],["graded","Students graded",-1,true],["latest","Latest term avg",-1,true],
+ ["trend","Trend",-1,true],["sd","Spread (consistency)",1,true],["credits","Credits",-1,true],
+ ["level","Level",1,true],["code","Code",1,false],["name","Name",1,false],["dept","Department",1,false]
+];
+const SORTMAP=Object.fromEntries(SORTS.map(s=>[s[0],s]));
+const defaults=()=>({q:"",next:"any",min:10,avg:"",fail:"",aa:"",terms:0,depts:new Set(),levels:new Set(),cats:new Set(),types:new Set(),
+  slots:new Set(),cmin:"",cmax:"",half:"any",prereq:"any",consent:false,minor:"",noproj:true,s1:"avg",d1:-1,s2:"graded",d2:-1});
+let F=defaults(), cShown=PAGE;
+
+/* minors: older builds stored plain labels, newer ones objects with rules */
+const MINORS=(DATA&&DATA.minors||[]).map(m=>typeof m==="string"?{label:m,status:"official"}:m).filter(m=>m.status!=="na");
+const VIA_LABEL={compulsory:"compulsory",rule:"by rule"};
+function minorVia(c,label){ return c.minorVia?c.minorVia[label]:(c.minors.includes(label)?"basket":undefined); }
+function renderMinorList(){
+  MINORS.forEach(m=>$("f-minor").insertAdjacentHTML("beforeend",`<option value="${esc(m.label)}">${esc(m.label)}${m.status==="student"?" (student list)":""}</option>`));
+}
+function renderMinorInfo(){
+  $("minorinfo").innerHTML=[F.minor].map(l=>MINORS.find(m=>m.label===l)).filter(Boolean).map(m=>
+    `<div class="minfo"><b>${esc(m.label)}</b>${m.rules?`<p>${esc(m.rules)}</p>`:""}`+
+    `${(m.sources||[]).length?`<p>Source: ${m.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i?"link "+(i+1):(m.status==="student"?"student site":"department")}</a>`).join(", ")}${m.updated?`, ${esc(m.updated)}`:""}</p>`:""}</div>`).join("");
+}
+
+function countBy(fn){const m={}; C.forEach(c=>{const v=fn(c); (Array.isArray(v)?v:[v]).forEach(x=>{if(!isNil(x)) m[x]=(m[x]||0)+1})}); return m;}
+function checks(el,counts,set,label){
+  const keys=Object.keys(counts).sort((a,b)=>String(a).localeCompare(String(b)));
+  el.innerHTML=keys.map(k=>`<label data-k="${esc(k)}"><input type="checkbox" value="${esc(k)}"> <span>${esc(label?label(k):k)}</span><span class="n">${counts[k]}</span></label>`).join("");
+  el.querySelectorAll("input").forEach(i=>i.onchange=()=>{i.checked?set().add(i.value):set().delete(i.value); applyC();});
+}
+function chips(el,vals,set,label){
+  el.innerHTML=vals.map(v=>`<button class="chip" aria-pressed="false" data-v="${esc(v)}">${esc(label?label(v):v)}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const v=b.dataset.v; set().has(v)?set().delete(v):set().add(v); applyC();});
+}
+function seg(el,opts,key){
+  el.innerHTML=opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="false">${l}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{F[key]=b.dataset.v; applyC();});
+}
+
+function initCourses(){
+  const nextOpts=[["any","All"]];
+  if(DATA.targetPublished) nextOpts.push(["yes","Running"]);
+  if(C.some(c=>c.next==="Likely")) nextOpts.push(["likely","Ran last "+SEASON]);
+  seg($("f-next"),nextOpts,"next");
+  seg($("f-half"),[["any","Any"],["full","Full sem"],["half","Half sem"]],"half");
+  seg($("f-prereq"),[["any","Any"],["none","None"],["has","Has some"]],"prereq");
+  checks($("f-dept"),countBy(c=>c.dept),()=>F.depts);
+  checks($("f-cat"),countBy(c=>c.category||"Uncategorised"),()=>F.cats);
+  checks($("f-type"),countBy(c=>c.ctype||"Unknown"),()=>F.types);
+  const levels=[...new Set(C.map(c=>c.level).filter(Boolean))].sort((a,b)=>a-b).map(String);
+  chips($("f-level"),levels,()=>F.levels,v=>v+"s");
+  const slots=[...new Set(C.flatMap(c=>c._slots))].sort((a,b)=>{const na=+a,nb=+b; return isNaN(na)||isNaN(nb)?String(a).localeCompare(b):na-nb});
+  chips($("f-slot"),slots,()=>F.slots);
+  $("slotnote").textContent=!DATA.targetPublished?"Next semester slots are not out, so this uses the slot from the last time each course ran."
+    :C.some(c=>c._slotsLast&&c._slots.length)?"Slots for "+DATA.target+" where the course is listed; otherwise the slot from the last time it ran.":"Slots for "+DATA.target+".";
+  renderMinorList();
+  $("f-terms").max=DATA.terms.length;
+  $("deptsearch").oninput=e=>{const q=e.target.value.toLowerCase(); $("f-dept").querySelectorAll("label").forEach(l=>l.hidden=!l.dataset.k.toLowerCase().includes(q));};
+  const opt=SORTS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("");
+  $("s1").innerHTML=opt; $("s2").innerHTML='<option value="">nothing</option>'+opt;
+  $("s1").onchange=e=>{F.s1=e.target.value; F.d1=SORTMAP[F.s1][2]; applyC();};
+  $("s2").onchange=e=>{F.s2=e.target.value; F.d2=F.s2?SORTMAP[F.s2][2]:-1; applyC();};
+  $("d1").onclick=()=>{F.d1*=-1; applyC();}; $("d2").onclick=()=>{F.d2*=-1; applyC();};
+  const num=(id,key)=>$(id).addEventListener("input",e=>{F[key]=e.target.value; applyC();});
+  num("f-min","min");num("f-avg","avg");num("f-fail","fail");num("f-aa","aa");num("f-terms","terms");num("f-cmin","cmin");num("f-cmax","cmax");
+  $("q").addEventListener("input",e=>{F.q=e.target.value; applyC();});
+  $("f-consent").onchange=e=>{F.consent=e.target.checked; applyC();};
+  $("f-noproj").onchange=e=>{F.noproj=e.target.checked; applyC();};
+  $("f-minor").onchange=e=>{F.minor=e.target.value; applyC();};
+  $("reset").onclick=()=>{F=defaults(); syncControls(); applyC();};
+  $("export").onclick=exportCSV;
+  $("filtog").onclick=()=>{const a=$("filters"); a.classList.toggle("collapsed"); $("filtog").textContent=a.classList.contains("collapsed")?"Show":"Hide";};
+  if(matchMedia("(max-width:900px)").matches){$("filters").classList.add("collapsed");}
+  $("legend").innerHTML=BANDS.map(b=>`<span><i style="background:var(${b[1]})"></i>${b[0]}</span>`).join("");
+  syncControls(); applyC();
+}
+
+function syncControls(){
+  $("q").value=F.q; $("f-min").value=F.min; $("f-avg").value=F.avg; $("f-fail").value=F.fail; $("f-aa").value=F.aa; $("f-terms").value=F.terms;
+  $("f-cmin").value=F.cmin; $("f-cmax").value=F.cmax; $("f-consent").checked=F.consent; $("f-noproj").checked=F.noproj; $("f-minor").value=F.minor;
+  [["f-dept","depts"],["f-cat","cats"],["f-type","types"]].forEach(([id,k])=>$(id).querySelectorAll("input").forEach(i=>i.checked=F[k].has(i.value)));
+  [["f-level","levels"],["f-slot","slots"]].forEach(([id,k])=>$(id).querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",F[k].has(b.dataset.v))));
+  [["f-next","next"],["f-half","half"],["f-prereq","prereq"]].forEach(([id,k])=>$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===F[k])));
+  $("s1").value=F.s1; $("s2").value=F.s2;
+  $("d1").textContent=F.d1>0?"Low to high":"High to low"; $("d2").textContent=F.d2>0?"Low to high":"High to low"; $("d2").disabled=!F.s2;
+}
+
+function passC(c){
+  if(F.noproj&&c._proj) return false;
+  if(F.q){const ws=F.q.toLowerCase().split(/\s+/).filter(Boolean); if(!ws.every(w=>c._hay.includes(w))) return false;}
+  if(F.next==="yes"&&c.next!=="Yes") return false;
+  if(F.next==="likely"&&c.next!=="Likely") return false;
+  if(+F.min && (c.graded||0)<+F.min) return false;
+  if(F.avg!==""&&(isNil(c.avg)||c.avg<+F.avg)) return false;
+  if(F.fail!==""&&(isNil(c.pctFail)||c.pctFail>+F.fail)) return false;
+  if(F.aa!==""&&(isNil(c.pctAA)||c.pctAA<+F.aa)) return false;
+  if(+F.terms && c.termsData<+F.terms) return false;
+  if(F.depts.size&&!F.depts.has(c.dept)) return false;
+  if(F.cats.size&&!F.cats.has(c.category||"Uncategorised")) return false;
+  if(F.types.size&&!F.types.has(c.ctype||"Unknown")) return false;
+  if(F.levels.size&&!F.levels.has(String(c.level))) return false;
+  if(F.slots.size&&!c._slots.some(s=>F.slots.has(s))) return false;
+  if(F.cmin!==""&&(isNil(c.credits)||c.credits<+F.cmin)) return false;
+  if(F.cmax!==""&&(isNil(c.credits)||c.credits>+F.cmax)) return false;
+  if(F.half==="half"&&!c.half) return false;
+  if(F.half==="full"&&c.half) return false;
+  if(F.prereq==="none"&&c._hasPre) return false;
+  if(F.prereq==="has"&&!c._hasPre) return false;
+  if(F.consent&&(c.consent==="Required")) return false;
+  if(F.minor&&!minorVia(c,F.minor)) return false;
+  return true;
+}
+function cmp(a,b,key,dir){
+  const x=a[key],y=b[key];
+  if(isNil(x)&&isNil(y)) return 0; if(isNil(x)) return 1; if(isNil(y)) return -1;
+  return (typeof x==="number"?x-y:String(x).localeCompare(String(y)))*dir;
+}
+let CROWS=[];
+function applyC(keepPage){
+  syncControls();
+  CROWS=C.filter(passC);
+  CROWS.sort((a,b)=>cmp(a,b,F.s1,F.d1)||(F.s2?cmp(a,b,F.s2,F.d2):0)||a.code.localeCompare(b.code));
+  if(!keepPage) cShown=PAGE;
+  renderActive(); renderMinorInfo(); renderC();
+}
+
+const CCOLS=[
+ {k:null,l:"",cls:"nosort"},{k:"code",l:"Course"},{k:null,l:DATA&&DATA.targetPublished?"Next sem":"Next sem",cls:"nosort"},{k:"credits",l:"Cr",num:1},
+ {k:"avg",l:"Avg GP",num:1},{k:"median",l:"Median",num:1},{k:"pctAA",l:"% AA",num:1},{k:"pctAB",l:"% AB+",num:1},{k:"pctFail",l:"% Fail",num:1},
+ {k:"graded",l:"Students",num:1},{k:"trend",l:"Trend",num:1},{k:"sd",l:"Spread",num:1},{k:null,l:"Distribution",cls:"nosort"}
+];
+function head(el,cols,s1,d1,s2,d2,onSort){
+  el.innerHTML=cols.map(c=>{
+    let o=""; if(c.k&&c.k===s1) o=`<span class="ord">${d1>0?"\u25B2":"\u25BC"}1</span>`; else if(c.k&&c.k===s2) o=`<span class="ord">${d2>0?"\u25B2":"\u25BC"}2</span>`;
+    return `<th class="${c.num?"num ":""}${c.cls||""}" ${c.k?`data-k="${c.k}" tabindex="0"`:""} ${c.k&&c.k===s1?`aria-sort="${d1>0?"ascending":"descending"}"`:""}>${c.l}${o}</th>`;
+  }).join("");
+  el.querySelectorAll("th[data-k]").forEach(th=>{
+    const go=e=>onSort(th.dataset.k,e.shiftKey); th.onclick=go; th.onkeydown=e=>{if(e.key==="Enter")go(e)};
+  });
+}
+function bar(counts){
+  const vals=BANDS.map(b=>b[2].reduce((s,g)=>s+((counts||{})[g]||0),0)); const tot=vals.reduce((a,b)=>a+b,0);
+  if(!tot) return '<div class="bar" title="No graded data"></div>';
+  const tip=BANDS.map((b,i)=>vals[i]?`${b[0]} ${Math.round(100*vals[i]/tot)}%`:"").filter(Boolean).join(", ");
+  return `<div class="bar" title="${tip}" role="img" aria-label="${tip}">`+BANDS.map((b,i)=>vals[i]?`<span style="width:${100*vals[i]/tot}%;background:var(${b[1]})"></span>`:"").join("")+"</div>";
+}
+function nextCell(c){
+  const cls=c.next==="Yes"?"yes":(c.next==="No"?"warn":"");
+  const s=c._slots.length?`<span class="sub">Slot ${esc(c._slots.join(", "))}${c._slotsLast?" last time":""}</span>`:"";
+  return `<span class="tag ${cls}">${esc(c.next)}</span>${s}`;
+}
+function trendCell(t){ if(isNil(t)) return ""; const cls=t>0.05?"up":(t<-0.05?"down":""); return `<span class="${cls}">${t>0?"+":""}${t.toFixed(2)}</span>`; }
+function renderC(){
+  head($("chead"),CCOLS,F.s1,F.d1,F.s2,F.d2,(k,shift)=>{
+    if(shift){ if(F.s2===k) F.d2*=-1; else {F.s2=k; F.d2=SORTMAP[k][2];} }
+    else { if(F.s1===k) F.d1*=-1; else {F.s1=k; F.d1=SORTMAP[k][2];} }
+    applyC(true);
+  });
+  $("count").textContent=`${CROWS.length.toLocaleString()} of ${C.length.toLocaleString()} courses`;
+  if(!CROWS.length){$("cbody").innerHTML=`<tr><td colspan="${CCOLS.length}" class="empty">No course matches all of these filters. Try removing one of the chips above.</td></tr>`; $("cmore").innerHTML=""; return;}
+  $("cbody").innerHTML=CROWS.slice(0,cShown).map(c=>`<tr data-code="${esc(c.code)}">
+    <td><button class="star" aria-pressed="${SHORT.includes(c.code)}" aria-label="Shortlist ${esc(c.code)}" data-star="${esc(c.code)}">\u2605</button></td>
+    <td><span class="ccode">${esc(c.code)}</span><span class="cname">${esc(c.name)}</span><span class="sub">${esc(c.dept)}${c.half?", half sem":""}${c._hasPre?", has prereqs":""}</span></td>
+    <td>${nextCell(c)}</td>
+    <td class="num">${fmt(c.credits)}</td>
+    <td class="num gp">${fmt(c.avg,2)}</td><td class="num">${fmt(c.median)}</td>
+    <td class="num">${fmt(c.pctAA)}</td><td class="num">${fmt(c.pctAB)}</td><td class="num">${fmt(c.pctFail)}</td>
+    <td class="num">${c.graded||""}</td><td class="num">${trendCell(c.trend)}</td><td class="num">${fmt(c.sd,2)}</td>
+    <td>${bar(c.counts)}</td></tr>`).join("");
+  $("cbody").querySelectorAll("tr").forEach(tr=>tr.onclick=e=>{
+    const st=e.target.closest("[data-star]"); if(st){e.stopPropagation(); toggleShort(st.dataset.star); st.setAttribute("aria-pressed",SHORT.includes(st.dataset.star)); return;}
+    openCourse(tr.dataset.code);
+  });
+  $("cmore").innerHTML=CROWS.length>cShown?`<button class="btn" id="cm">Show ${Math.min(PAGE,CROWS.length-cShown)} more</button>`:"";
+  if($("cm")) $("cm").onclick=()=>{cShown+=PAGE; renderC();};
+}
+function renderActive(){
+  const ch=[];
+  const add=(label,clear)=>ch.push([label,clear]);
+  if(F.q) add(`"${F.q}"`,()=>F.q="");
+  if(F.next!=="any") add(F.next==="yes"?"Running in "+DATA.target:"Ran last "+SEASON,()=>F.next="any");
+  if(+F.min) add(`${F.min}+ students`,()=>F.min=0);
+  if(F.avg!=="") add(`Avg GP \u2265 ${F.avg}`,()=>F.avg="");
+  if(F.fail!=="") add(`Fail \u2264 ${F.fail}%`,()=>F.fail="");
+  if(F.aa!=="") add(`AA \u2265 ${F.aa}%`,()=>F.aa="");
+  if(+F.terms) add(`${F.terms}+ terms of data`,()=>F.terms=0);
+  ["depts","cats","types","levels","slots"].forEach(k=>F[k].forEach(v=>add((k==="slots"?"Slot ":"")+v+(k==="levels"?" level":""),()=>F[k].delete(v))));
+  if(F.cmin!=="") add(`\u2265 ${F.cmin} credits`,()=>F.cmin="");
+  if(F.cmax!=="") add(`\u2264 ${F.cmax} credits`,()=>F.cmax="");
+  if(F.half!=="any") add(F.half==="half"?"Half sem":"Full sem",()=>F.half="any");
+  if(F.prereq!=="any") add(F.prereq==="none"?"No prereqs":"Has prereqs",()=>F.prereq="any");
+  if(F.consent) add("No consent needed",()=>F.consent=false);
+  if(F.minor) add("Minor: "+F.minor,()=>F.minor="");
+  if(!F.noproj) add("Including projects",()=>F.noproj=true);
+  $("active").innerHTML=ch.map((c,i)=>`<button class="chip" data-i="${i}" aria-label="Remove filter ${esc(c[0])}">${esc(c[0])} \u00D7</button>`).join("");
+  $("active").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ch[+b.dataset.i][1](); applyC();});
+}
+function exportCSV(){
+  const cols=[["Code","code"],["Name","name"],["Department","dept"],["Category","category"],["Type","ctype"],["Credits","credits"],["Next sem","next"],["Slot",c=>c._slots.join(" ")],
+    ["Next sem instructors","nextInstr"],["Prerequisites",c=>c.prereq.join(" AND ")],["Consent","consent"],["Students","graded"],["Avg GP","avg"],["Median GP","median"],
+    ["% AA","pctAA"],["% AB+","pctAB"],["% Fail","pctFail"],["Trend","trend"],["Spread","sd"],...DATA.terms.map((t,i)=>[t+" avg",c=>c.terms[i].avg_gp])];
+  const q=v=>{v=isNil(v)?"":String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv=[cols.map(c=>q(c[0])).join(",")].concat(CROWS.map(c=>cols.map(([,k])=>q(typeof k==="function"?k(c):c[k])).join(","))).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="filtered_courses.csv"; a.click();
+}
+
+/* ---------- drawer ---------- */
+function codeLinks(expr){
+  return esc(expr).replace(/\b([A-Z]{2,4})\s?(\d{3}[A-Z]?)\b/g,(m,a,b)=>BYCODE[a+b]?`<button class="clink" data-code="${esc(BYCODE[a+b].code)}">${a} ${b}</button>`:m);
+}
+function profLinks(s){ return (s||"").split(", ").filter(Boolean).map(n=>PROF[n]?`<button class="plink" data-prof="${esc(n)}">${esc(n)}</button>`:esc(n)).join(", "); }
+function wireDrawer(){
+  $("drawer").querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>openCourse(b.dataset.code));
+  $("drawer").querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>openProf(b.dataset.prof));
+  const x=$("dclose"); if(x) x.onclick=closeDrawer;
+  const s=$("dstar"); if(s) s.onclick=()=>{toggleShort(s.dataset.c); s.setAttribute("aria-pressed",SHORT.includes(s.dataset.c)); s.textContent=SHORT.includes(s.dataset.c)?"\u2605 In shortlist":"\u2606 Add to shortlist"; renderC(); if(!$("v-short").hidden) renderShort();};
+  const m=$("dmore"); if(m) m.onclick=()=>{$("ddesc").classList.toggle("clamp"); m.textContent=$("ddesc").classList.contains("clamp")?"Read more":"Show less";};
+}
+let lastFocus=null;
+function showDrawer(html){
+  if(!$("drawer").classList.contains("on")) lastFocus=document.activeElement;
+  $("drawer").innerHTML=html; $("drawer").scrollTop=0; $("drawer").classList.add("on"); $("scrim").classList.add("on"); wireDrawer(); $("dclose").focus();
+}
+function closeDrawer(){ $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); if(lastFocus) lastFocus.focus(); }
+$("scrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classList.contains("on")) closeDrawer();});
+
+function countLine(counts){ return Object.entries(counts||{}).filter(([,n])=>n).map(([g,n])=>`${g} ${n}`).join(", "); }
+function openCourse(code){
+  const c=C.find(x=>x.code===code); if(!c) return;
+  const ltps=["L","T","P","S"].map(k=>isNil(c[k])?"0":c[k]).join("-");
+  const inS=SHORT.includes(c.code);
+  let h=`<button class="dclose" id="dclose">Close</button><h2>${esc(c.code)}</h2><div style="font-size:18px">${esc(c.name)}</div>
+  <div class="tags"><span class="tag">${esc(c.dept)}</span>${c.category?`<span class="tag">${esc(c.category)}</span>`:""}${c.ctype?`<span class="tag">${esc(c.ctype)}</span>`:""}
+  ${!isNil(c.credits)?`<span class="tag">${c.credits} credits, L-T-P-S ${ltps}</span>`:""}${c.half?'<span class="tag">Half semester</span>':""}
+  <span class="tag ${c.next==="Yes"?"yes":""}">Next sem: ${esc(c.next)}</span>${c._slots.length?`<span class="tag">Slot ${esc(c._slots.join(", "))}${c._slotsLast?" (last time)":""}</span>`:""}</div>
+  <button class="btn ${inS?"":"primary"}" id="dstar" data-c="${esc(c.code)}" aria-pressed="${inS}">${inS?"\u2605 In shortlist":"\u2606 Add to shortlist"}</button>
+  ${c.nextInstr?`<p class="note">Teaching in ${esc(DATA.target)}: ${profLinks(c.nextInstr)}</p>`:""}`;
+  if(c.graded){
+    h+=`<h3>Grading across ${c.termsData} term${c.termsData>1?"s":""}</h3><div class="kv">
+      <div><b>${fmt(c.avg,2)}</b><small>Avg GP</small></div><div><b>${fmt(c.median)}</b><small>Median GP</small></div>
+      <div><b>${fmt(c.pctAA)}%</b><small>AA</small></div><div><b>${fmt(c.pctAB)}%</b><small>AB or better</small></div>
+      <div><b>${fmt(c.pctFail)}%</b><small>Fail</small></div><div><b>${c.graded}</b><small>Students</small></div></div>${bar(c.counts)}`;
+  } else h+=`<h3>Grading</h3><p class="note">No grading statistics on ASC for these terms.</p>`;
+  if(c.desc){ const long=c.desc.length>500; h+=`<h3>About</h3><div class="desc ${long?"clamp":""}" id="ddesc">${esc(c.desc)}</div>${long?'<button class="linkbtn" id="dmore">Read more</button>':""}`; }
+  h+=`<h3>Prerequisites</h3>`;
+  if(c.prereq.length) h+=c.prereq.map(p=>`<div class="prq">${codeLinks(p)}</div>`).join("")+(c.prereq.length>1?'<p class="note">Each box is listed separately on ASC, so typically all of them apply.</p>':"");
+  else h+=`<p class="note" style="margin-top:0">None listed.</p>`;
+  Object.entries(c.detailPrereq||{}).forEach(([k,v])=>h+=`<p class="note"><b>${esc(k)}:</b> ${codeLinks(v)}</p>`);
+  if(c.consent) h+=`<p class="note">Instructor consent: <b>${esc(c.consent)}</b></p>`;
+  if(c.equiv.length) h+=`<h3>Equivalent to</h3>`+c.equiv.map(p=>`<div class="prq">${codeLinks(p)}</div>`).join("");
+  if(c.remarks.length) h+=`<p class="note">${c.remarks.map(esc).join("<br>")}</p>`;
+  if(c.minors.length) h+=`<h3>Counts towards minor</h3><div class="tags">${c.minors.map(m=>{const v=minorVia(c,m), r=(MINORS.find(x=>x.label===m)||{}).rules||"";
+    return `<span class="tag ${v==="compulsory"?"yes":""}" title="${esc(r)}">${esc(m)}${VIA_LABEL[v]?` (${VIA_LABEL[v]})`:""}</span>`;}).join("")}</div>`+
+    (c.minors.some(m=>minorVia(c,m)==="rule")?'<p class="note">"By rule" means the minor accepts any course of this kind (for example any IE course) rather than listing it by name. Hover a tag for the full rule.</p>':"");
+  h+=`<h3>Term by term</h3><div class="terms">`+c.terms.map(t=>{
+    if(!t.graded) return `<div class="term"><h4>${esc(t.term)}</h4><p>${t.ran?"Ran, but no grade data":"Did not run"}</p>${t.instructors?`<p>${profLinks(t.instructors)}</p>`:""}</div>`;
+    const secs=t.sections.length>1?t.sections.map(s=>`<p style="margin-top:8px"><b>Section ${esc(s.section)}</b>, ${profLinks(s.instructor)||"unknown"}: avg ${fmt(s.avg_gp,2)}, ${s.graded} students</p>${bar(s.counts)}`).join(""):"";
+    return `<div class="term"><h4>${esc(t.term)}</h4><p>${profLinks(t.instructors)||"Instructor unknown"}</p>
+      <p>Avg <b>${fmt(t.avg_gp,2)}</b>, ${t.pct_AA}% AA, ${t.pct_fail}% fail, ${t.graded} students</p>${bar(t.counts)}<div class="counts">${countLine(t.counts)}</div>${secs}</div>`;
+  }).join("")+`</div>`;
+  showDrawer(h);
+}
+function openProf(name){
+  const p0=PROF[name]; if(!p0) return;
+  profView(p0); const p={name:p0.name,...p0.v,teach:p0.v.rows};
+  const rows=[...p.teach].sort((a,b)=>DATA.terms.indexOf(b.term)-DATA.terms.indexOf(a.term)||a.code.localeCompare(b.code));
+  const nowTeaching=C.filter(c=>c.nextInstr&&c.nextInstr.split(", ").includes(name));
+  let h=`<button class="dclose" id="dclose">Close</button><h2>${esc(p.name)}</h2>
+    <div class="kv"><div><b>${fmt(p.avg,2)}</b><small>Avg GP given</small></div><div><b>${fmt(p.median)}</b><small>Median GP</small></div>
+    <div><b>${fmt(p.pctAA)}%</b><small>AA</small></div><div><b>${fmt(p.pctFail)}%</b><small>Fail</small></div>
+    <div><b>${p.graded}</b><small>Students</small></div><div><b>${p.nCourses}</b><small>Courses</small></div></div>${bar(p.counts)}
+    ${PF.theory?'<p class="note">Projects, seminars and theses are left out. Untick Coursework only on the Professors tab to include them.</p>':""}`;
+  if(nowTeaching.length) h+=`<h3>Teaching in ${esc(DATA.target)}</h3>`+nowTeaching.map(c=>`<div class="prq"><button class="clink" data-code="${esc(c.code)}">${esc(c.code)}</button> ${esc(c.name)}${c.nextSlots.length?`, slot ${esc(c.nextSlots.join(", "))}`:""}</div>`).join("");
+  h+=`<h3>Sections taught</h3><div class="tablewrap"><table><thead><tr><th class="nosort">Term</th><th class="nosort">Course</th><th class="nosort">Sec</th><th class="num nosort">Students</th><th class="num nosort">Avg</th><th class="num nosort">% AA</th><th class="num nosort">% Fail</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td>${esc(r.term)}</td><td><button class="clink" data-code="${esc(r.code)}">${esc(r.code)}</button> <span class="sub">${esc(r.name)}</span></td><td>${esc(r.section)}</td><td class="num">${r.graded}</td><td class="num">${fmt(r.avg_gp,2)}</td><td class="num">${fmt(r.pct_AA)}</td><td class="num">${fmt(r.pct_fail)}</td></tr>`).join("")+`</tbody></table></div>`;
+  showDrawer(h);
+}
+
+/* ---------- professors ---------- */
+const PSORTS=[["avg","Avg GP given",-1],["pctAA","% AA",-1],["pctFail","% fail",1],["graded","Students",-1],["nCourses","Courses",-1],["nTerms","Terms taught",-1],["name","Name",1]];
+let PF={q:"",min:30,dept:"",s:"avg",d:-1,theory:true}, pShown=PAGE;
+const GP={AP:10,AA:10,AB:9,BB:8,BC:7,CC:6,CD:5,DD:4,FR:0,FF:0};
+function jsStats(counts){
+  let n=0,pts=0; const vals=[];
+  for(const g in GP){const k=counts[g]||0; n+=k; pts+=GP[g]*k; for(let i=0;i<k&&vals.length<200000;i++) vals.push(GP[g]);}
+  if(!n) return {graded:0,avg:null,pctAA:null,pctFail:null,median:null};
+  vals.sort((a,b)=>a-b); const m=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;
+  const r=x=>Math.round(x*10)/10;
+  return {graded:n,avg:Math.round(100*pts/n)/100,pctAA:r(100*((counts.AA||0)+(counts.AP||0))/n),pctFail:r(100*((counts.FR||0)+(counts.FF||0))/n),median:m};
+}
+function profView(p){
+  const rows=p.teach.filter(t=>!PF.theory||!(BYCODE[t.code.replace(/\s/g,"")]||{})._proj);
+  const counts={}; rows.forEach(t=>Object.entries(t.counts||{}).forEach(([g,n])=>counts[g]=(counts[g]||0)+n));
+  const codes=[...new Set(rows.map(t=>t.code))].sort();
+  return Object.assign(p,{v:{...jsStats(counts),counts,rows,courses:codes,nCourses:codes.length,nTerms:new Set(rows.map(t=>t.term)).size}});
+}
+P.forEach(p=>{p._depts=[...new Set(p.courses.map(code=>{const c=BYCODE[code.replace(/\s/g,"")]; return c?c.dept:""}).filter(Boolean))]; p._hay=(p.name+" "+p.courses.join(" ")+" "+p.courses.join(" ").replace(/\s/g,"")).toLowerCase();});
+function initProfs(){
+  $("ps").innerHTML=PSORTS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("");
+  [...new Set(P.flatMap(p=>p._depts))].sort().forEach(d=>$("pdept").insertAdjacentHTML("beforeend",`<option>${esc(d)}</option>`));
+  $("pq").oninput=e=>{PF.q=e.target.value; renderP(true)}; $("pmin").oninput=e=>{PF.min=e.target.value; renderP(true)};
+  $("pdept").onchange=e=>{PF.dept=e.target.value; renderP(true)};
+  $("ptheory").onchange=e=>{PF.theory=e.target.checked; renderP(true)};
+  $("ps").onchange=e=>{PF.s=e.target.value; PF.d=PSORTS.find(s=>s[0]===PF.s)[2]; renderP(true)};
+  $("pd").onclick=()=>{PF.d*=-1; renderP(true)};
+  renderP(true);
+}
+const PCOLS=[{k:"name",l:"Instructor"},{k:null,l:"Courses",cls:"nosort"},{k:"nTerms",l:"Terms",num:1},{k:"graded",l:"Students",num:1},{k:"avg",l:"Avg GP",num:1},{k:"pctAA",l:"% AA",num:1},{k:"pctFail",l:"% Fail",num:1},{k:null,l:"Distribution",cls:"nosort"}];
+function renderP(reset){
+  if(reset) pShown=PAGE;
+  $("ps").value=PF.s; $("pd").textContent=PF.d>0?"Low to high":"High to low";
+  const ws=PF.q.toLowerCase().split(/\s+/).filter(Boolean);
+  P.forEach(profView);
+  const pc=(a,b)=>{const x=PF.s==="name"?a.name:a.v[PF.s], y=PF.s==="name"?b.name:b.v[PF.s]; return cmp({k:x},{k:y},"k",PF.d);};
+  const rows=P.filter(p=>p.v.graded>=(+PF.min||0)&&p.v.graded>0&&(!PF.dept||p._depts.includes(PF.dept))&&ws.every(w=>p._hay.includes(w)))
+    .sort((a,b)=>pc(a,b)||a.name.localeCompare(b.name));
+  head($("phead"),PCOLS,PF.s,PF.d,null,0,k=>{if(PF.s===k)PF.d*=-1; else {PF.s=k; PF.d=PSORTS.find(s=>s[0]===k)[2];} renderP(true);});
+  $("pcount").textContent=`${rows.length.toLocaleString()} of ${P.length.toLocaleString()} instructors`;
+  $("pbody").innerHTML=rows.length?rows.slice(0,pShown).map(p=>`<tr data-prof="${esc(p.name)}"><td><b>${esc(p.name)}</b><span class="sub">${esc(p._depts.join(", "))}</span></td>
+    <td><span class="sub" style="max-width:280px">${esc(p.v.courses.join(", "))}</span></td><td class="num">${p.v.nTerms}</td><td class="num">${p.v.graded}</td>
+    <td class="num gp">${fmt(p.v.avg,2)}</td><td class="num">${fmt(p.v.pctAA)}</td><td class="num">${fmt(p.v.pctFail)}</td><td>${bar(p.v.counts)}</td></tr>`).join("")
+    :`<tr><td colspan="8" class="empty">No instructor matches. Try lowering the minimum students.</td></tr>`;
+  $("pbody").querySelectorAll("tr[data-prof]").forEach(tr=>tr.onclick=()=>openProf(tr.dataset.prof));
+  $("pmore").innerHTML=rows.length>pShown?`<button class="btn" id="pm">Show more</button>`:"";
+  if($("pm")) $("pm").onclick=()=>{pShown+=PAGE; renderP(false);};
+}
+
+/* ---------- shortlist ---------- */
+function renderShort(){
+  const list=SHORT.map(code=>C.find(c=>c.code===code)).filter(Boolean);
+  if(!list.length){ $("shortbody").innerHTML=`<p class="empty">Nothing shortlisted yet. Tap the star next to any course to add it here and compare.</p>`; return; }
+  const bySlot={}; list.forEach(c=>c._slots.forEach(s=>(bySlot[s]=bySlot[s]||[]).push(c.code)));
+  const clashes=Object.entries(bySlot).filter(([s,v])=>v.length>1&&s!=="L");
+  const credits=list.reduce((s,c)=>s+(c.credits||0),0);
+  let h=`<div class="kv" style="max-width:640px"><div><b>${list.length}</b><small>Courses</small></div><div><b>${credits||"?"}</b><small>Total credits</small></div>
+    <div><b class="${clashes.length?"clash":""}">${clashes.length}</b><small>Slot clashes</small></div></div>`;
+  if(clashes.length) h+=`<p class="clash">${clashes.map(([s,v])=>`Slot ${esc(s)}: ${esc(v.join(", "))}`).join("<br>")}</p>`;
+  const old=list.filter(c=>c._slotsLast&&c._slots.length).map(c=>c.code);
+  if(old.length) h+=`<p class="note">${esc(old.join(", "))} ${old.length>1?"are":"is"} not in the ${esc(DATA.target)} list yet, so clashes use the slot from the last time ${old.length>1?"they":"it"} ran. Check again once the timetable is out.</p>`;
+  h+=`<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th class="nosort">Course</th><th class="nosort">Slot</th><th class="num nosort">Cr</th><th class="num nosort">Avg GP</th><th class="num nosort">% AA</th><th class="num nosort">% Fail</th>`+
+    DATA.terms.map(t=>`<th class="num nosort">${esc(t)}</th>`).join("")+`<th class="nosort">Prerequisites</th><th class="nosort"></th></tr></thead><tbody>`+
+    list.map(c=>{const clash=c._slots.some(s=>s!=="L"&&bySlot[s].length>1);
+      return `<tr data-code="${esc(c.code)}"><td><b>${esc(c.code)}</b><span class="sub">${esc(c.name)}</span></td>
+      <td class="${clash?"clash":""}">${esc(c._slots.join(", "))}</td><td class="num">${fmt(c.credits)}</td><td class="num gp">${fmt(c.avg,2)}</td>
+      <td class="num">${fmt(c.pctAA)}</td><td class="num">${fmt(c.pctFail)}</td>`+c.terms.map(t=>`<td class="num">${fmt(t.avg_gp,2)}</td>`).join("")+
+      `<td><span class="sub" style="max-width:220px">${c.prereq.length?esc(c.prereq.join(" AND ")):"None"}</span></td>
+      <td><button class="btn" data-rm="${esc(c.code)}">Remove</button></td></tr>`}).join("")+`</tbody></table></div>`;
+  $("shortbody").innerHTML=h;
+  $("shortbody").querySelectorAll("tr[data-code]").forEach(tr=>tr.onclick=e=>{
+    const rm=e.target.closest("[data-rm]"); if(rm){e.stopPropagation(); toggleShort(rm.dataset.rm); renderShort(); renderC(); return;}
+    openCourse(tr.dataset.code);
+  });
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["courses","profs","short"].forEach(v=>$("v-"+v).hidden=v!==b.dataset.tab);
+  if(b.dataset.tab==="short") renderShort();
+});
+
+if(DATA){
+  const withData=C.filter(c=>c.graded).length;
+  $("meta").textContent=`${C.length.toLocaleString()} courses, ${withData.toLocaleString()} with grade data, ${P.length.toLocaleString()} instructors. Grades from ${DATA.terms.join(", ")}. `+
+    (!DATA.targetPublished?`${DATA.target} list is not out yet, so courses that ran in a previous ${SEASON} term are marked Likely.`
+      :DATA.nDepts&&DATA.targetDepts<DATA.nDepts?`${DATA.target} list is out for ${DATA.targetDepts} of ${DATA.nDepts} departments; courses from the rest are marked Likely or Unknown.`
+      :`${DATA.target} course list included.`)+` Built ${DATA.generated}.`;
+  saveShort(); initCourses(); initProfs();
+} else document.body.innerHTML='<p class="empty">No data embedded. Run asc_grades.py to build this page.</p>';
+</script>
+</body>
+</html>
